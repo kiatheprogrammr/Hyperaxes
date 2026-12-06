@@ -15,10 +15,10 @@ export function Landing({start}:{start:(m:'short'|'long')=>void}){
     <section className="hero-grid">
       <div>
         <p className="eyebrow"><span className="edot"/>A 16-axis political atlas</p>
-        <h1 className="hero">Politics is more than one line.</h1>
+        <h1 className="hero">Politics is more than <em>one line.</em></h1>
         <p className="lede">Place yourself on sixteen independent axes, then see how close you sit to {IDE.length} ideologies, {count('figure')} figures, {count('nation')} nations and regimes, and {count('party')} parties.</p>
-        <p className="chips"><button className="btn solid" onClick={()=>start('short')}>Rapid · 48 questions →</button>
-          <button className="btn" onClick={()=>start('long')}>Deep · 128 questions</button></p>
+        <p className="chips"><button className="btn solid" onClick={()=>start('short')}>Rapid · 48 questions ↗</button>
+          <button className="btn line" onClick={()=>start('long')}>Deep · 128 questions</button></p>
         {a>0&&<p className="hint">You have {a} saved answers. <a href="#/test">Resume</a> · <a href="#/results">See results</a></p>}
         <ul className="proof"><li>✓ Free, no account</li><li>✓ Answers stay in your browser</li><li>✓ Results update as you answer</li></ul>
       </div>

@@ -1,5 +1,7 @@
 import {createRoot} from 'react-dom/client';
 import {useEffect,useState} from 'react';
+import '@fontsource/ibm-plex-sans/400.css';import '@fontsource/ibm-plex-sans/500.css';import '@fontsource/ibm-plex-sans/600.css';import '@fontsource/ibm-plex-sans/700.css';
+import '@fontsource/ibm-plex-mono/400.css';import '@fontsource/ibm-plex-mono/500.css';
 import './styles.css';
 import {decode} from './engine';
 import {Mode,loadMode,saveMode,userScores} from './store';
@@ -13,10 +15,10 @@ import {Browse} from './Browse';
 const NAV:[string,string][]=[['#/test','Test'],['#/results','Results'],['#/map','Map'],['#/cube','Cube'],['#/compare','Compare'],['#/browse','Encyclopedia']];
 function App(){
   const[h,setH]=useState(location.hash);const[mode,setM]=useState<Mode>(loadMode);
-  const[theme,setTheme]=useState<string>(()=>{try{return localStorage.theme||'dark'}catch{return'dark'}});
+  const[open,setOpen]=useState(false);
   useEffect(()=>{const f=()=>{setH(location.hash);scrollTo(0,0)};addEventListener('hashchange',f);return()=>removeEventListener('hashchange',f)},[]);
-  useEffect(()=>{const d=document.documentElement;d.dataset.theme=theme;try{localStorage.theme=theme}catch{}},[theme]);
-  const dark=theme!=='light';
+  useEffect(()=>{document.documentElement.dataset.theme='dark';try{localStorage.removeItem('theme')}catch{}},[]);
+  useEffect(()=>setOpen(false),[h]);
   const setMode=(m:Mode)=>{saveMode(m);setM(m)};
   const[route,...rest]=h.startsWith('#/')?h.slice(2).split('/'):[''];const arg=rest.join('/');
   const user=userScores();let view;
@@ -29,9 +31,9 @@ function App(){
   else if(route==='compare')view=<Compare user={user} arg={arg}/>;
   else if(route==='browse')view=<Browse key={arg} tab={arg.split('/')[0]} user={user} pick={arg.split('/')[1]}/>;
   else view=<Landing start={m=>{setMode(m);location.hash='#/test'}}/>;
-  return <><header className="top"><a href="#/" className="word"><i className="logo"/>HyperAxes</a>
-    <nav>{NAV.map(([k,l])=><a key={k} href={k} aria-current={route===k.slice(2)?'page':undefined}>{l}</a>)}</nav>
-    <button className="chip theme" aria-label="Toggle theme" onClick={()=>setTheme(dark?'light':'dark')}>{dark?'☀':'☾'}</button></header>
-    <main className="wrap">{view}</main></>;
+  return <div className={open?'nav-open':''}><header className="top"><a href="#/" className="word"><i className="logo">HA</i>HyperAxes</a>
+    <nav id="nav">{NAV.map(([k,l])=><a key={k} href={k} aria-current={route===k.slice(2)?'page':undefined}>{l}</a>)}</nav>
+    <button className="chip icon menu" aria-label="Menu" aria-expanded={open} aria-controls="nav" onClick={()=>setOpen(!open)}>{open?'✕':'☰'}</button></header>
+    <main className="wrap">{view}</main></div>;
 }
 createRoot(document.getElementById('root')!).render(<App/>);
