@@ -13,10 +13,10 @@ import {Browse} from './Browse';
 const NAV:[string,string][]=[['#/test','Test'],['#/results','Results'],['#/map','Map'],['#/cube','Cube'],['#/compare','Compare'],['#/browse','Encyclopedia']];
 function App(){
   const[h,setH]=useState(location.hash);const[mode,setM]=useState<Mode>(loadMode);
-  const[theme,setTheme]=useState<string>(()=>{try{return localStorage.theme||''}catch{return''}});
+  const[theme,setTheme]=useState<string>(()=>{try{return localStorage.theme||'dark'}catch{return'dark'}});
   useEffect(()=>{const f=()=>{setH(location.hash);scrollTo(0,0)};addEventListener('hashchange',f);return()=>removeEventListener('hashchange',f)},[]);
-  useEffect(()=>{const d=document.documentElement;theme?d.dataset.theme=theme:delete d.dataset.theme;try{localStorage.theme=theme}catch{}},[theme]);
-  const dark=theme?theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+  useEffect(()=>{const d=document.documentElement;d.dataset.theme=theme;try{localStorage.theme=theme}catch{}},[theme]);
+  const dark=theme!=='light';
   const setMode=(m:Mode)=>{saveMode(m);setM(m)};
   const[route,...rest]=h.startsWith('#/')?h.slice(2).split('/'):[''];const arg=rest.join('/');
   const user=userScores();let view;
@@ -29,9 +29,9 @@ function App(){
   else if(route==='compare')view=<Compare user={user} arg={arg}/>;
   else if(route==='browse')view=<Browse key={arg} tab={arg.split('/')[0]} user={user} pick={arg.split('/')[1]}/>;
   else view=<Landing start={m=>{setMode(m);location.hash='#/test'}}/>;
-  return <><header className="top"><a href="#/" className="word">HyperAxes</a>
+  return <><header className="top"><a href="#/" className="word"><i className="logo"/>HyperAxes</a>
     <nav>{NAV.map(([k,l])=><a key={k} href={k} aria-current={route===k.slice(2)?'page':undefined}>{l}</a>)}</nav>
-    <button className="chip" aria-label="Toggle theme" onClick={()=>setTheme(dark?'light':'dark')}>{dark?'Paper':'Ink'}</button></header>
+    <button className="chip theme" aria-label="Toggle theme" onClick={()=>setTheme(dark?'light':'dark')}>{dark?'☀':'☾'}</button></header>
     <main className="wrap">{view}</main></>;
 }
 createRoot(document.getElementById('root')!).render(<App/>);

@@ -22,7 +22,7 @@ npm run dev                      # or: npm run build
 | `#/compare/a,b,c` | Compare Lab for 2-3 targets (`you`, any id, or `r:<code>` for a friend's result): 16-spoke radar overlay, biggest agreement/disagreement per axis |
 | `#/browse/<tab>` | Encyclopedia: ideologies, figures, nations & regimes, parties (country filter, incl. `EU`), houses & bodies |
 
-Light ("archival paper") and dark ("obsidian ink") themes via the header toggle; the default follows the OS.
+Dark (default) and light themes via the header toggle, styled after HyperValues.
 
 ## Data
 - `data/axes.json`: 16 axes in 4 domains.
