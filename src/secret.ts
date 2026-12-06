@@ -1,0 +1,19 @@
+import {Any,Ide,Ent,register} from './data';
+import {similarity} from './engine';
+// Easter-egg entries: kept out of data/*.json, the encyclopedia, search, map, cube and counts.
+// They are revealed only when a result aligns with them. (Encoded so casual grep/search does not list them; this is obscurity, not security.)
+const RAW='W3sia2luZCI6ImlkZSIsImlkIjoidHJpcGxlLXQtbmVvbGliZXJ0YXJpYW4tZmFsYW5naXNtIiwibmFtZSI6IlRyaXBsZSBUIE5lb2xpYmVydGFyaWFuIEZhbGFuZ2lzbSIsImdyb3VwIjoiVGhpcmRQb3NpdGlvbiIsImVyYSI6IkNvbnRlbXBvcmFyeSIsInZlY3RvciI6WzgwLDgwLDc1LDcwLDg1LDg4LDg1LDM1LDgwLDcwLDg1LDM1LDc1LDg1LDUwLDY1XSwic3VtbWFyeSI6IkEgZmljdGlvbmFsIGVhc3Rlci1lZ2cgZG9jdHJpbmUgdGhhdCBmdXNlcyBGYWxhbmdpc3QgbmF0aW9uYWwtY29ycG9yYXRpc3Qgc3RhdGVjcmFmdCB3aXRoIGRlcmVndWxhdGVkLCBwcml2YXRpc2VkIG1hcmtldHM6IHRoZSBzdGF0ZSBpcyBzdHJvbmcsIHVuaXRhcnkgYW5kIG5hdGlvbmFsaXN0LCB3aGlsZSB0aGUgZWNvbm9teSBpcyBsZWZ0IHRvIG93bmVycy4gSXQgZXhpc3RzIG9ubHkgaW5zaWRlIEh5cGVyQXhlcyBhcyBhIHNhdGlyaWNhbCBzZWNyZXQuIiwia2V5VGVuZXRzIjpbIkEgc3Ryb25nIHVuaXRhcnkgc3RhdGUgdGhhdCBlbmZvcmNlcyBuYXRpb25hbCB1bml0eSBhbmQgdHJhZGl0aW9uIiwiUmFkaWNhbCBwcml2YXRpc2F0aW9uIGFuZCBtYXJrZXQgYWxsb2NhdGlvbiBpbnNpZGUgdGhhdCBmcmFtZXdvcmsiLCJOYXRpb25hbCBzb3ZlcmVpZ250eSBhbmQgY3VsdHVyYWwgYXNzaW1pbGF0aW9uIG92ZXIgc3VwcmFuYXRpb25hbCBib2RpZXMiXX0seyJraW5kIjoiaWRlIiwiaWQiOiJ0dW5nLXR1bmctdHVuZy1zYWh1ci1lY29mYXNjaXN0LW5lb2xpYmVydGFyaWFuaXNtIiwibmFtZSI6IlR1bmcgVHVuZyBUdW5nIFNhaHVyIEVjb2Zhc2Npc3QgTmVvbGliZXJ0YXJpYW5pc20iLCJncm91cCI6IlRoaXJkUG9zaXRpb24iLCJlcmEiOiJDb250ZW1wb3JhcnkiLCJ2ZWN0b3IiOls3NSw4NSw4NSw4MCw4NSw5MCw4NSw4NSw3MCw0MCw5MCw2MCw3MCw4NSw1NSw0MF0sInN1bW1hcnkiOiJBIGZpY3Rpb25hbCwgbWVtZS1uYW1lZCBlYXN0ZXItZWdnIGRvY3RyaW5lIHBhaXJpbmcgYXV0aG9yaXRhcmlhbiBlbmZvcmNlbWVudCBvZiBlY29sb2dpY2FsIGxpbWl0cyB3aXRoIG90aGVyd2lzZSB1bnJlc3RyaWN0ZWQgcHJpdmF0ZSBwcm9wZXJ0eSBhbmQgbWFya2V0cy4gSXQgZXhpc3RzIG9ubHkgaW5zaWRlIEh5cGVyQXhlcyBhcyBhIHNhdGlyaWNhbCBzZWNyZXQuIiwia2V5VGVuZXRzIjpbIkF1dGhvcml0YXJpYW4gZW5mb3JjZW1lbnQgb2YgZWNvbG9naWNhbCBzdGV3YXJkc2hpcCBvdmVyIGdyb3d0aCIsIlByaXZhdGUgb3duZXJzaGlwIGFuZCBsYWlzc2V6LWZhaXJlIGFsbG9jYXRpb24gd2l0aGluIHRob3NlIGxpbWl0cyIsIkN1bHR1cmFsIGFzc2ltaWxhdGlvbiBhbmQgbmF0aW9uYWwgc292ZXJlaWdudHkgb3ZlciBnbG9iYWwgZ292ZXJuYW5jZSJdfSx7ImtpbmQiOiJmaWciLCJpZCI6InRyaXBsZS10IiwibmFtZSI6IlRyaXBsZSBUIiwidHlwZSI6ImZpZ3VyZSIsImVyYSI6IkNvbnRlbXBvcmFyeSIsImJhc2UiOiJ0cmlwbGUtdC1uZW9saWJlcnRhcmlhbi1mYWxhbmdpc20iLCJ2ZWN0b3IiOls4Miw4Myw3Myw3MSw4Miw5MCw4NSwzMyw4Myw2OSw4NywzNiw3Miw4Nyw1MSw2M10sInN1bW1hcnkiOiJBIGZpY3Rpb25hbCwgc2F0aXJpY2FsIGZhc2Npc3QgY2hhcmFjdGVyIGludmVudGVkIGZvciBIeXBlckF4ZXM7IG5vdCBhIHJlYWwgcGVyc29uLiBFbWJvZGllcyBUcmlwbGUgVCBOZW9saWJlcnRhcmlhbiBGYWxhbmdpc20uIiwia2V5VGVuZXRzIjpbIkZpY3Rpb25hbCBjaGFyYWN0ZXIgZm9yIGFuIGVhc3RlciBlZ2ciLCJBdXRob3JpdGFyaWFuIG5hdGlvbmFsaXNtIHBhaXJlZCB3aXRoIGZyZWUtbWFya2V0IGVjb25vbWljcyIsIlVubG9ja2VkIG9ubHkgYnkgYWxpZ25pbmcgd2l0aCBoaXMgaWRlb2xvZ3kiXX1d';
+type S=(Ide|Ent)&{summary:string;keyTenets:string[]};
+const SECRET:S[]=JSON.parse(atob(RAW)).map(({kind,...r}:{kind:string})=>r);
+const KEY='hs';
+const read=():string[]=>{try{return JSON.parse(localStorage[KEY]||'[]')}catch{return[]}};
+const write=(a:string[])=>{try{localStorage[KEY]=JSON.stringify(a)}catch{}};
+read().forEach(id=>{const s=SECRET.find(x=>x.id===id);if(s)register(s)});
+export const visibleSecrets=():S[]=>{const u=read();return SECRET.filter(s=>u.includes(s.id))};
+/** Secrets that align with these scores: similarity >= 84 and at least as close as the best regular match of the same kind. */
+export function alignedSecrets(scores:number[],bestIde:number,bestFig:number,persist=true):S[]{
+  const hit=SECRET.filter(s=>{const sim=similarity(scores,s);return sim>=84&&sim>=('type' in s?bestFig:bestIde)});
+  if(persist&&hit.length){const u=new Set(read());hit.forEach(s=>{u.add(s.id);register(s)});write([...u])}
+  return hit;
+}
+export type {S as Secret,Any};

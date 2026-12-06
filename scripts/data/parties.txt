@@ -1,0 +1,205 @@
+AT|chr|Austrian People's Party
+AT|pop|Freedom Party of Austria
+AT|soc|Social Democratic Party of Austria
+AT|lib|NEOS|NEOS_–_The_New_Austria_and_Liberal_Forum
+AT|grn|The Greens – The Green Alternative|The_Greens_–_The_Green_Alternative
+BE|nat|New Flemish Alliance|New_Flemish_Alliance|0:15,13:40
+BE|pop|Vlaams Belang|Vlaams_Belang|0:10
+BE|lbr|Reformist Movement|Reformist_Movement
+BE|soc|Socialist Party (Belgium)
+BE|com|Workers' Party of Belgium|Workers'_Party_of_Belgium
+BE|chr|Les Engagés|Les_Engagés
+BE|chr|Christian Democratic and Flemish|Christian_Democratic_and_Flemish
+BE|soc|Vooruit|Vooruit_(political_party)
+BE|grn|Groen|Groen_(political_party)
+BE|grn|Ecolo
+BG|chr|GERB
+BG|lib|Movement for Rights and Freedoms|Movement_for_Rights_and_Freedoms|10:20
+BG|pop|Revival (Bulgaria)|Revival_(Bulgarian_political_party)
+BG|soc|Bulgarian Socialist Party
+BG|lib|We Continue the Change
+HR|chr|Croatian Democratic Union
+HR|soc|Social Democratic Party of Croatia
+HR|grn|Možemo!|Možemo!
+HR|pop|Homeland Movement|Homeland_Movement_(Croatia)
+CY|chr|Democratic Rally|Democratic_Rally
+CY|com|Progressive Party of Working People|AKEL
+CY|pop|ELAM|National_Popular_Front
+CZ|mag|ANO 2011
+CZ|con|Civic Democratic Party
+CZ|chr|Mayors and Independents|Mayors_and_Independents
+CZ|pir|Czech Pirate Party
+CZ|pop|Freedom and Direct Democracy
+CZ|chr|KDU-ČSL
+CZ|lbr|TOP 09
+CZ|pop|Motorists for Themselves|Motorists_for_Themselves
+DK|nsd|Social Democrats (Denmark)
+DK|lbr|Venstre (Denmark)|Venstre_(Denmark)
+DK|pop|Danish People's Party
+DK|lft|Socialist People's Party (Denmark)|Socialist_People's_Party_(Denmark)
+DK|cen|Moderates (Denmark)|Moderates_(Denmark)
+DK|lbr|Liberal Alliance (Denmark)|Liberal_Alliance_(Denmark)
+DK|con|Conservative People's Party (Denmark)|Conservative_People's_Party_(Denmark)
+DK|lft|Red–Green Alliance (Denmark)|Red–Green_Alliance_(Denmark)
+DK|lib|Danish Social Liberal Party
+DK|grn|The Alternative (Denmark)|The_Alternative_(Denmark)
+DK|pop|Denmark Democrats
+EE|lbr|Estonian Reform Party
+EE|cen|Estonian Centre Party
+EE|pop|Conservative People's Party of Estonia
+EE|soc|Social Democratic Party (Estonia)|Social_Democratic_Party_(Estonia)
+EE|nat|Isamaa
+EE|lib|Estonia 200|Estonia_200
+FI|con|National Coalition Party
+FI|nsd|Social Democratic Party of Finland
+FI|pop|Finns Party
+FI|agr|Centre Party (Finland)|Centre_Party_(Finland)
+FI|grn|Green League
+FI|lft|Left Alliance (Finland)|Left_Alliance_(Finland)
+FI|lib|Swedish People's Party of Finland
+FI|chr|Christian Democrats (Finland)|Christian_Democrats_(Finland)
+FR|soc|Socialist Party (France)
+FR|gau|The Republicans (France)
+FR|grn|Europe Ecology – The Greens|Europe_Ecology_–_The_Greens
+FR|com|French Communist Party
+FR|cen|Democratic Movement (France)
+FR|con|Horizons (political party)|Horizons_(political_party)
+FR|pop|Reconquête|Reconquête|10:95
+FR|cen|Union of Democrats and Independents
+DE|chr|Christian Social Union in Bavaria|Christian_Social_Union_in_Bavaria|0:15,8:65
+DE|min|South Schleswig Voters' Association|South_Schleswig_Voters'_Association
+DE|lpop|Sahra Wagenknecht Alliance|Sahra_Wagenknecht_Alliance|8:60,10:70
+GR|con|New Democracy (Greece)
+GR|soc|PASOK
+GR|com|Communist Party of Greece
+GR|pop|Greek Solution
+GR|pop|Niki (political party)|Niki_(political_party)|9:80
+HU|chr|Tisza Party|Tisza_Party|13:45
+HU|pop|Our Homeland Movement
+IE|chr|Fianna Fáil|Fianna_Fáil
+IE|chr|Fine Gael
+IE|soc|Social Democrats (Ireland)|Social_Democrats_(Ireland)
+IE|soc|Labour Party (Ireland)|Labour_Party_(Ireland)
+IE|nat|Aontú|Aontú|9:75
+IE|lft|People Before Profit
+IE|grn|Green Party (Ireland)|Green_Party_(Ireland)
+IT|soc|Democratic Party (Italy)|Democratic_Party_(Italy)
+IT|pop|Lega|Lega_Nord
+IT|con|Forza Italia
+IT|lft|Greens and Left Alliance
+IT|lib|Action (Italy)|Action_(political_party)
+IT|lib|Italia Viva
+IT|reg|South Tyrolean People's Party
+LV|chr|New Unity|New_Unity_(Latvia)
+LV|nat|National Alliance (Latvia)|National_Alliance_(Latvia)
+LV|agr|Union of Greens and Farmers
+LV|pop|Latvia First|Latvia_First
+LV|lib|The Progressives (Latvia)|The_Progressives_(Latvia)
+LT|chr|Homeland Union
+LT|soc|Social Democratic Party of Lithuania
+LT|lib|Union of Democrats "For Lithuania"|Union_of_Democrats_"For_Lithuania"
+LT|pop|Dawn of Nemunas
+LT|lbr|Liberal Movement (Lithuania)|Liberal_Movement_(Lithuania)
+LT|agr|Farmers and Greens Union|Lithuanian_Farmers_and_Greens_Union
+LU|chr|Christian Social People's Party
+LU|lbr|Democratic Party (Luxembourg)|Democratic_Party_(Luxembourg)
+LU|soc|Luxembourg Socialist Workers' Party
+LU|grn|The Greens (Luxembourg)|The_Greens_(Luxembourg)
+LU|pop|Alternative Democratic Reform Party
+LU|pir|Pirate Party Luxembourg
+LU|lft|The Left (Luxembourg)|The_Left_(Luxembourg)
+MT|soc|Labour Party (Malta)|Labour_Party_(Malta)
+MT|chr|Nationalist Party (Malta)|Nationalist_Party_(Malta)
+NL|lbr|People's Party for Freedom and Democracy
+NL|pop|Party for Freedom
+NL|lib|Democrats 66
+NL|lft|GroenLinks–PvdA|GroenLinks–PvdA
+NL|chr|Christian Democratic Appeal
+NL|nat|JA21|JA21
+NL|pop|Forum for Democracy
+NL|lft|Socialist Party (Netherlands)|Socialist_Party_(Netherlands)
+NL|grn|Party for the Animals
+NL|chr|ChristianUnion|ChristianUnion_(Netherlands)|9:65
+NL|nat|Reformed Political Party|Reformed_Political_Party|9:90
+NL|agr|Farmer–Citizen Movement|Farmer–Citizen_Movement
+NL|min|DENK
+NL|lib|Volt Netherlands
+PL|chr|Civic Platform
+PL|agr|Polish People's Party
+PL|lib|Poland 2050|Poland_2050
+PL|soc|The Left (Poland)|The_Left_(Poland)
+PL|pop|Confederation Liberty and Independence
+PL|pop|Confederation of the Polish Crown|Confederation_of_the_Polish_Crown|10:95
+PL|lft|Razem
+PT|soc|Socialist Party (Portugal)|Socialist_Party_(Portugal)
+PT|chr|Social Democratic Party (Portugal)|Social_Democratic_Party_(Portugal)
+PT|pop|Chega
+PT|lbr|Liberal Initiative
+PT|lft|Left Bloc
+PT|com|Portuguese Communist Party
+PT|grn|LIVRE (political party)|LIVRE_(political_party)
+PT|grn|People Animals Nature|People–Animals–Nature
+PT|chr|CDS – People's Party|CDS_–_People's_Party
+RO|soc|Social Democratic Party (Romania)|Social_Democratic_Party_(Romania)
+RO|chr|National Liberal Party (Romania)|National_Liberal_Party_(Romania)
+RO|nat|Alliance for the Union of Romanians|Alliance_for_the_Union_of_Romanians
+RO|lib|Save Romania Union|Save_Romania_Union
+RO|min|Democratic Alliance of Hungarians in Romania
+RO|pop|SOS Romania|SOS_Romania
+RO|pop|Party of Young People|Party_of_Young_People
+SK|nat|Direction – Social Democracy|Direction_–_Social_Democracy|4:35,5:35,6:30
+SK|lib|Progressive Slovakia
+SK|soc|Voice – Social Democracy|Voice_–_Social_Democracy
+SK|chr|Christian Democratic Movement (Slovakia)|Christian_Democratic_Movement_(Slovakia)
+SK|lbr|Freedom and Solidarity
+SK|pop|Slovak National Party
+SI|nat|Slovenian Democratic Party
+SI|lib|Freedom Movement (Slovenia)|Freedom_Movement_(Slovenia)
+SI|soc|Social Democrats (Slovenia)|Social_Democrats_(Slovenia)
+SI|chr|New Slovenia
+SI|lft|The Left (Slovenia)|The_Left_(Slovenia)
+ES|chr|People's Party (Spain)|People's_Party_(Spain)
+ES|soc|Spanish Socialist Workers' Party
+ES|lft|Sumar|Sumar_(political_party)
+ES|reg|Republican Left of Catalonia
+ES|reg|Together for Catalonia
+ES|reg|EH Bildu|EH_Bildu|4:30
+ES|reg|Basque Nationalist Party|Basque_Nationalist_Party|9:50
+ES|reg|Canarian Coalition
+ES|reg|Galician Nationalist Bloc|Galician_Nationalist_Bloc|4:30
+SE|pop|Sweden Democrats
+SE|con|Moderate Party (Sweden)|Moderate_Party
+SE|lft|Left Party (Sweden)|Left_Party_(Sweden)
+SE|agr|Centre Party (Sweden)|Centre_Party_(Sweden)
+SE|chr|Christian Democrats (Sweden)|Christian_Democrats_(Sweden)
+SE|lib|Liberals (Sweden)|Liberals_(Sweden)
+SE|grn|Green Party (Sweden)|Green_Party_(Sweden)
+JP|soc|Constitutional Democratic Party of Japan
+JP|chr|Komeito
+JP|pop|Sanseitō|Sanseitō
+JP|com|Japanese Communist Party
+KR|lib|Democratic Party of Korea
+KR|con|People Power Party (South Korea)|People_Power_Party_(South_Korea)
+TW|lib|Democratic Progressive Party
+TR|soc|Republican People's Party|Republican_People's_Party_(Turkey)|13:80
+TR|nat|Nationalist Movement Party
+IL|lib|Yesh Atid
+AU|con|Liberal Party of Australia
+AU|soc|Australian Labor Party
+CA|lft|New Democratic Party
+CA|reg|Bloc Québécois|Bloc_Québécois|13:40
+MX|lft|Morena (political party)|Morena_(political_party)
+MX|cen|Institutional Revolutionary Party
+BR|nat|Liberal Party (Brazil, 2006)|Liberal_Party_(Brazil,_2006)
+AR|lbr|La Libertad Avanza|La_Libertad_Avanza|4:95
+CL|nat|Republican Party (Chile)|Republican_Party_(Chile)
+ZA|lbr|Democratic Alliance (South Africa)|Democratic_Alliance_(South_Africa)
+ZA|com|Economic Freedom Fighters
+NG|cen|All Progressives Congress
+RU|com|Communist Party of the Russian Federation
+RU|pop|Liberal Democratic Party of Russia
+PK|pop|Pakistan Tehreek-e-Insaf
+TH|lib|People's Party (Thailand)|People's_Party_(Thailand)
+FR|nat|Union of the Right for the Republic|Union_of_the_Right_for_the_Republic|10:80,13:80
+IT|chr|Us Moderates|Us_Moderates
+ES|con|Navarrese People's Union

@@ -1,0 +1,56 @@
+import {useMemo,useState} from 'react';
+import {rank,encode,similarity} from './engine';
+import {GROUPS} from './groups';
+import {Any,Ent,Ide,IDE,ENT,colorOf,groupOf,TYPE_LABEL} from './data';
+import {Media} from './Media';
+import {Radar,Legend} from './Radar';
+import {Delta,Blurb} from './Bars';
+import {alignedSecrets,Secret} from './secret';
+import {renderCard,downloadCard,copyCard} from './exportCard';
+type R<T>={it:T;s:number};
+const KINDS=['figure','nation','party','house','body'];
+export function Results({scores,shared}:{scores:number[];shared?:boolean}){
+  const r=useMemo(()=>rank(scores,IDE) as R<Ide>[],[scores]);
+  const er=useMemo(()=>rank(scores,ENT) as R<Ent>[],[scores]);
+  const[sel,setSel]=useState<Any|null>(null);const[era,setEra]=useState('All');const[more,setMore]=useState(false);const[msg,setMsg]=useState('');
+  const bestFig=er.find(x=>x.it.type==='figure')?.s??0;
+  const sec=useMemo(()=>alignedSecrets(scores,r[0].s,bestFig,!shared),[scores,shared]);// eslint-disable-line react-hooks/exhaustive-deps
+  const top=r[0],anti=r[r.length-1],t:Any=sel??top.it,g=GROUPS[top.it.group],tc=colorOf(t);
+  const url=location.origin+location.pathname+'#r='+encode(scores);
+  const best=(k:string)=>er.find(x=>x.it.type===k)?.it.name;
+  const flash=(m:string)=>{setMsg(m);setTimeout(()=>setMsg(''),2200)};
+  const card=()=>renderCard({scores,name:top.it.name,group:top.it.group,pct:top.s,figure:best('figure'),nation:best('nation'),party:best('party'),url});
+  const series=[{label:'You',v:scores,color:'var(--ink)'},{label:t.name,v:t.vector,color:tc,dash:true}];
+  return <section className="result g" style={{['--g' as string]:g.c}}>
+    {shared&&<p className="note">Viewing a shared score vector. <a href="#/test">Take the test yourself →</a></p>}
+    <p className="mono eyebrow">PRIMARY MATCH · {g.label.toUpperCase()}</p>
+    <h2 className="big">{top.it.name} <span className="mono">{top.s.toFixed(1)}%</span></h2>
+    <p className="mono">IDEOLOGICAL ANTIPODE · <button className="link" onClick={()=>setSel(anti.it)}>{anti.it.name}</button> {anti.s.toFixed(1)}%</p>
+    {sec.length>0&&<div className="secret g" style={{['--g' as string]:GROUPS.ThirdPosition.c}}><p className="mono eyebrow">SECRET UNLOCKED</p>
+      {sec.map(s=><div key={s.id}><h3 className="gt"><button className="link" onClick={()=>setSel(s)}>{s.name}</button> <span className="mono">{similarity(scores,s).toFixed(1)}%</span></h3><Blurb summary={s.summary} tenets={s.keyTenets}/></div>)}
+      <button className="btn" onClick={async()=>{const s=sec.find(x=>!('type' in x))??sec[0];await downloadCard(await renderCard({scores,name:s.name,group:'ThirdPosition',pct:similarity(scores,s),figure:best('figure'),nation:best('nation'),party:best('party'),url}),'secret')}}>Download secret dossier</button></div>}
+    <Blurb summary={top.it.summary} tenets={top.it.keyTenets}/>
+    <div className="two">
+      <div>
+        <h3>Closest five ideologies</h3>
+        {r.slice(0,5).map(x=><button key={x.it.id} className={'row'+(t.id===x.it.id?' on':'')} style={{borderColor:GROUPS[x.it.group].c}} onClick={()=>setSel(x.it)}><span>{x.it.name}</span><span className="mono">{x.s.toFixed(1)}%</span></button>)}
+        <h3>Closest figures, nations, parties</h3>
+        <p className="chips">{['All','Historical','Contemporary'].map(e=><button key={e} className="chip" aria-pressed={e===era} onClick={()=>setEra(e)}>{e}</button>)}
+          <button className="chip" aria-pressed={more} onClick={()=>setMore(!more)}>{more?'Top 10':'Top 3'}</button></p>
+        {KINDS.map(k=><div key={k}><p className="mono eyebrow">{TYPE_LABEL[k].toUpperCase()}S</p>
+          {er.filter(x=>x.it.type===k&&(era==='All'||x.it.era===era)).slice(0,more?10:3).map(x=><button key={x.it.id} className={'row'+(t.id===x.it.id?' on':'')} onClick={()=>setSel(x.it)}><span className="inl"><Media e={x.it} size={28}/>{x.it.name}</span><span className="mono">{x.s.toFixed(0)}%</span></button>)}</div>)}
+      </div>
+      <div>
+        <h3>You vs {t.name}</h3>
+        {sel&&(sel as Secret).summary&&<Blurb summary={(sel as Secret).summary} tenets={(sel as Secret).keyTenets}/>}
+        <Radar series={series}/><Legend series={series}/>
+        <p><a className="btn" href={`#/compare/you,${t.id}`}>Open in Compare Lab</a></p>
+        <Delta a={scores} b={t.vector} color={tc}/>
+      </div>
+    </div>
+    <h3>Dossier card</h3>
+    <p className="chips"><button className="btn" onClick={async()=>{await downloadCard(await card(),groupOf(top.it).toLowerCase());flash('Downloaded')}}>Download PNG</button>
+      <button className="btn" onClick={async()=>{try{await copyCard(await card());flash('Image copied')}catch{flash('Clipboard blocked: use Download')}}}>Copy image</button>
+      <button className="btn" onClick={()=>{navigator.clipboard?.writeText(url);flash('Link copied')}}>Copy share link</button><span className="mono">{msg}</span></p>
+  </section>;
+}

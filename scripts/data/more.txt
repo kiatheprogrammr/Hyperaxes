@@ -1,0 +1,66 @@
+figure|Pericles||H|athenian-democracy|
+figure|Marcus Aurelius||H|stoicism|
+figure|Voltaire||H|enlightenment-liberalism|
+figure|Mary Wollstonecraft||H|progressive-liberalism|
+figure|Ferdinand Lassalle||H|state-socialism|
+figure|Robert Owen||H|utopian-socialism|
+figure|Sidney Webb||H|fabian-socialism|
+figure|Nikolai Bukharin||H|marxism-leninism|4:15,6:15
+figure|Karl Liebknecht||H|spartacism|
+figure|Léon Blum||H|social-democracy|
+figure|Clement Attlee||H|labourism|
+figure|Harold Macmillan||H|one-nation-conservatism|
+figure|Benjamin Disraeli||H|one-nation-conservatism|
+figure|William Ewart Gladstone||H|gladstonian-liberalism|
+figure|Friedrich List||H|mercantilism|
+figure|Gustav Stresemann||H|national-liberalism|
+figure|Enver Hoxha||H|hoxhaism|
+figure|Josip Broz Tito||H|titoist-socialism|
+figure|Kim Il Sung||H|juche|
+figure|Pol Pot||H|agrarian-year-zero-communism-khmer-rouge|
+figure|Sayyid Qutb||H|islamism|
+figure|Abul A'la Maududi||H|islamism|
+figure|Theodor Herzl||H|zionism|
+figure|Ze'ev Jabotinsky||H|zionism|12:75
+figure|Marcus Garvey||H|pan-africanism|
+figure|Léopold Sédar Senghor||H|african-socialism|
+figure|Sukarno||H|nasakomism|
+figure|Jair Bolsonaro||C|right-wing-populism|
+figure|Giorgia Meloni||C|national-conservatism|
+figure|Pedro Sánchez||C|social-democracy|
+figure|Olaf Scholz||C|social-democracy|
+figure|Justin Trudeau||C|social-liberalism|
+figure|Volodymyr Zelenskyy||C|civic-nationalism|
+figure|Ursula von der Leyen||C|christian-democracy|
+figure|Marine Le Pen||C|right-wing-populism|
+figure|Nigel Farage||C|right-wing-populism|
+figure|Alexandria Ocasio-Cortez||C|democratic-socialism|
+nation|Iraq|IQ|C|consociational-democracy|1:55,2:60
+nation|Lebanon|LB|C|consociational-democracy|
+nation|Jordan|JO|C|constitutional-monarchism|1:60
+nation|Qatar|QA|C|absolute-monarchism|
+nation|Ethiopia|ET|C|authoritarian-developmentalism|
+nation|Kenya|KE|C|liberal-developmentalism|
+nation|Ghana|GH|C|social-democracy|
+nation|Morocco|MA|C|constitutional-monarchism|1:60
+nation|Algeria|DZ|C|state-developmentalism|
+nation|Peru|PE|C|neoliberalism|
+nation|Bolivia|BO|C|indigenism|
+nation|Uruguay|UY|C|social-democracy|
+nation|Serbia|RS|C|right-wing-nationalism|
+nation|Croatia|HR|C|christian-democracy|
+nation|Slovakia|SK|C|right-wing-populism|
+nation|Estonia|EE|C|liberal-conservatism|
+nation|Malaysia|MY|C|islamic-democracy|
+nation|Iceland|IS|C|nordic-social-democracy|
+nation|Luxembourg|LU|C|christian-democracy|
+nation|Dutch Republic|Dutch_Republic|H|republicanism|
+nation|Polish–Lithuanian Commonwealth|Polish–Lithuanian_Commonwealth|H|aristocratism|0:15,1:35
+nation|Meiji Japan|Meiji_era|H|meiji-developmental-conservatism|
+nation|Song Dynasty|Song_dynasty|H|confucianism|
+nation|Tang Dynasty|Tang_dynasty|H|confucianism|
+nation|Safavid Iran|Safavid_Iran|H|islamism|
+nation|Kievan Rus'|Kievan_Rus'|H|feudalism|
+nation|Third French Republic|French_Third_Republic|H|republicanism|
+nation|Gran Colombia|Gran_Colombia|H|republicanism|
+nation|Soviet Union 1953-1991|Soviet_Union|H|marxism-leninism|1:70

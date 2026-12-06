@@ -1,0 +1,28 @@
+// Offline test of the media pipeline: fake network, real file output (sharp, credits, non-free skipping).
+import fs from 'fs';import os from 'os';import path from 'path';import sharp from 'sharp';
+import {run,commonsFileFromUrl} from './fetch_media.mjs';
+const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'hamedia-'));
+const PNG=await sharp({create:{width:300,height:300,channels:3,background:'#c00'}}).png().toBuffer();
+const J=o=>new Response(JSON.stringify(o),{status:200,headers:{'content-type':'application/json'}});
+const ok=(c,m)=>{if(!c){console.error('FAIL',m);process.exit(1)}};
+globalThis.fetch=async u=>{u=String(u);
+  if(u.includes('flagcdn.com'))return new Response('<svg xmlns="http://www.w3.org/2000/svg"/>');
+  if(u.includes('/page/summary/Free_Person'))return J({thumbnail:{source:'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Free_Person.jpg/200px-Free_Person.jpg'},content_urls:{desktop:{page:'https://en.wikipedia.org/wiki/Free_Person'}}});
+  if(u.includes('/page/summary/Fair_Use_Person'))return J({thumbnail:{source:'https://upload.wikimedia.org/wikipedia/en/thumb/a/ab/Fair.jpg/200px-Fair.jpg'}});
+  if(u.includes('/page/summary/Some_Party'))return J({});
+  if(u.includes('prop=pageprops'))return J({query:{pages:{1:{pageprops:{wikibase_item:'Q1'}}}}});
+  if(u.includes('Special:EntityData/Q1'))return J({entities:{Q1:{claims:{P154:[{rank:'normal',mainsnak:{datavalue:{value:'Some Logo.svg'}}}]}}}});
+  if(u.includes('commons.wikimedia.org/w/api.php'))return J({query:{pages:{9:{imageinfo:[{descriptionurl:'https://commons.wikimedia.org/wiki/File:x',extmetadata:{LicenseShortName:{value:'CC BY-SA 4.0'},Artist:{value:'<a>Jane</a> Doe'}}}]}}}});
+  if(u.includes('Special:FilePath'))return new Response(PNG);
+  return new Response('',{status:404})};
+ok(commonsFileFromUrl('https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Free_Person.jpg/200px-Free_Person.jpg')==='Free Person.jpg','thumb filename');
+ok(commonsFileFromUrl('https://upload.wikimedia.org/wikipedia/en/thumb/a/ab/Fair.jpg/200px-Fair.jpg')===null,'en-only file must be rejected');
+const E=[{id:'nation-x',type:'nation',iso:'CH'},{id:'free',type:'figure',wiki:'Free_Person'},{id:'fair',type:'figure',wiki:'Fair_Use_Person'},{id:'party-x',type:'party',wiki:'Some_Party'}];
+const {credits,missing}=await run({entities:E,outDir:tmp,cacheDir:path.join(tmp,'.cache'),concurrency:2});
+ok(credits['nation-x']?.file.endsWith('.svg'),'flag');
+ok(credits.free?.license==='CC BY-SA 4.0'&&credits.free.author==='Jane Doe','figure credit');
+ok(!credits.fair&&missing.includes('fair'),'non-free figure skipped');
+ok(credits['party-x']?.file.endsWith('.webp'),'party logo via P154');
+for(const c of Object.values(credits))ok(fs.statSync(path.join(tmp,c.file)).size>0,'file exists '+c.file);
+const m=await sharp(path.join(tmp,credits.free.file)).metadata();ok(m.width===200&&m.height===200,'figure 200x200');
+console.log('media pipeline (mock): ok');

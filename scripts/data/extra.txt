@@ -1,0 +1,156 @@
+nation|Portugal|PT|C|social-democracy|8:55
+nation|Austria|AT|C|christian-democracy|0:30,10:55
+nation|Belgium|BE|C|social-market-economy|0:20
+nation|Greece|GR|C|national-conservatism|9:60,10:65
+nation|Finland|FI|C|nordic-social-democracy|12:55
+nation|Ireland|IE|C|christian-democracy|0:70,9:40
+nation|Czechia|CZ|C|fiscal-conservatism|9:20,10:60
+nation|Romania|RO|C|national-conservatism|9:70
+nation|Thailand|TH|C|monarchism|1:80,3:70,12:70
+nation|Philippines|PH|C|radical-centrism|0:60,9:60,8:65
+nation|Chile|CL|C|social-liberalism|8:55
+nation|Colombia|CO|C|radical-centrism|9:55,8:60
+nation|New Zealand|NZ|C|social-liberalism|0:80,12:40
+nation|Belarus|BY|C|authoritarian-conservatism|1:95,2:95,3:95
+nation|Kazakhstan|KZ|C|authoritarian-conservatism|1:90,9:45
+nation|United Arab Emirates|AE|C|absolute-monarchism|9:75,5:70
+nation|Rwanda|RW|C|authoritarian-conservatism|1:85,10:40
+nation|Bangladesh|BD|C|radical-centrism|9:65
+nation|Afghanistan|AF|C|islamism|1:90,3:90
+nation|Carthage|Carthage|H|civic-republicanism|1:65,4:75,5:75,12:80
+nation|Achaemenid Empire|Achaemenid_Empire|H|absolute-monarchism|9:60,10:25,12:85,15:90
+nation|Mali Empire|Mali_Empire|H|absolute-monarchism|9:80,14:20
+nation|Inca Empire|Inca_Empire|H|absolute-monarchism|4:15,5:10,9:90,15:90
+nation|Aztec Empire|Aztec_Empire|H|absolute-monarchism|9:95,12:95,15:90
+nation|Holy Roman Empire|Holy_Roman_Empire|H|legitimism|0:10,9:85
+nation|Kingdom of Prussia|Kingdom_of_Prussia|H|authoritarian-conservatism|0:70,12:95
+nation|Russian Empire|Russian_Empire|H|absolute-monarchism|9:80,10:65,15:85
+nation|Austria-Hungary|Austria-Hungary|H|legitimism|0:30,10:20
+nation|German Empire|German_Empire|H|authoritarian-conservatism|0:35,1:65,12:90,15:80
+nation|Second French Empire|Second_French_Empire|H|authoritarian-conservatism|0:85,1:75
+nation|Confederate States of America|Confederate_States_of_America|H|authoritarian-conservatism|0:20,6:90,10:90,13:90
+nation|Vichy France|Vichy_France|H|authoritarian-conservatism|1:85,9:75
+nation|Democratic Kampuchea|Democratic_Kampuchea|H|maoism|1:99,2:99,3:99,7:90,8:60,10:90
+nation|Taiping Heavenly Kingdom|Taiping_Heavenly_Kingdom|H|christian-socialism|1:85,2:85,9:95
+nation|Han Dynasty|Han_dynasty|H|absolute-monarchism|8:80,15:75
+nation|Ming Dynasty|Ming_dynasty|H|absolute-monarchism|13:85,14:90,12:60
+nation|Mughal Empire|Mughal_Empire|H|absolute-monarchism|9:70,10:30
+nation|Spanish Second Republic|Spanish_Republic_(1931–1939)|H|social-democracy|9:5,0:40
+nation|Republic of China 1912-1949|Republic_of_China_(1912–1949)|H|kemalism|0:60,1:70
+nation|Allende's Chile|Presidency_of_Salvador_Allende|H|democratic-socialism|0:70
+nation|Rojava|Autonomous_Administration_of_North_and_East_Syria|C|democratic-confederalism|12:50
+house|House of Hohenzollern|House_of_Hohenzollern|H|authoritarian-conservatism|0:50,12:90,15:80
+house|House of Windsor|House_of_Windsor|C|monarchism|1:50,3:20,8:55,9:40
+house|House of Habsburg|House_of_Habsburg|H|legitimism|
+house|House of Romanov|House_of_Romanov|H|absolute-monarchism|9:85,10:60
+house|House of Bourbon|House_of_Bourbon|H|absolute-monarchism|9:85
+house|House of Tudor|House_of_Tudor|H|absolute-monarchism|9:70,12:70
+house|House of Plantagenet|House_of_Plantagenet|H|feudalism|
+house|House of Medici|House_of_Medici|H|civic-republicanism|1:75,4:80,5:75
+house|House of Savoy|House_of_Savoy|H|monarchism|0:70,13:60
+house|House of Orange-Nassau|House_of_Orange-Nassau|C|monarchism|1:35,3:15,9:25
+house|House of Bernadotte|House_of_Bernadotte|C|monarchism|1:30,3:15,9:15
+house|House of Saud|House_of_Saud|C|absolute-monarchism|9:95
+house|Hashemites|Hashemites|C|monarchism|9:70,1:70
+house|House of Grimaldi|House_of_Grimaldi|C|monarchism|1:55,3:30
+house|Imperial House of Japan|Imperial_House_of_Japan|C|monarchism|1:40,8:85,9:60
+house|Capetian Dynasty|Capetian_dynasty|H|feudalism|
+house|House of Stuart|House_of_Stuart|H|absolute-monarchism|9:75
+house|House of Wittelsbach|House_of_Wittelsbach|H|legitimism|0:20
+house|House of Hanover|House_of_Hanover|H|monarchism|1:55,12:60
+figure|Cyrus the Great||H|absolute-monarchism|10:20
+figure|Alexander the Great||H|absolute-monarchism|12:99,15:99
+figure|Julius Caesar||H|authoritarian-conservatism|1:70,6:40,12:95
+figure|Augustus||H|absolute-monarchism|1:80,3:70
+figure|Charlemagne||H|absolute-monarchism|9:90,12:90
+figure|Martin Luther||H|authoritarian-conservatism|9:95,8:85
+figure|John Calvin||H|integralism|
+figure|Oliver Cromwell||H|authoritarian-conservatism|1:70,9:85,12:80
+figure|Louis XIV||H|absolute-monarchism|9:85,14:70
+figure|Maximilien Robespierre||H|civic-republicanism|0:90,1:55,2:85,4:40
+figure|Giuseppe Mazzini||H|liberal-nationalism|0:60,1:20
+figure|Giuseppe Garibaldi||H|liberal-nationalism|12:70
+figure|Queen Victoria|Queen_Victoria|H|monarchism|12:80,15:90
+figure|Wilhelm II|Wilhelm_II,_German_Emperor|H|authoritarian-conservatism|12:95
+figure|Nicholas II|Nicholas_II_of_Russia|H|absolute-monarchism|9:85
+figure|Sun Yat-sen||H|kemalism|0:60,10:35
+figure|Chiang Kai-shek||H|authoritarian-conservatism|0:90,13:85
+figure|Muhammad Ali Jinnah||H|liberal-nationalism|9:50,13:75
+figure|Kwame Nkrumah||H|pan-africanism|0:70,1:55
+figure|Julius Nyerere||H|ujamaa|
+figure|Thomas Sankara||H|marxism-leninism|1:40,2:50,13:75
+figure|Patrice Lumumba||H|pan-africanism|0:80
+figure|Salvador Allende||H|democratic-socialism|0:70
+figure|Georg Wilhelm Friedrich Hegel||H|authoritarian-conservatism|1:60,3:40
+figure|Friedrich Nietzsche||H|traditionalism|1:80,9:10,12:70
+figure|Alexander Hamilton||H|fiscal-conservatism|0:90,1:55,4:75,14:80
+figure|James Madison||H|classical-liberalism|3:10
+figure|Barry Goldwater||H|libertarian-conservatism|12:80
+figure|Olof Palme||H|nordic-social-democracy|12:15,15:20
+figure|Helmut Kohl||H|christian-democracy|13:35
+figure|Konrad Adenauer||H|christian-democracy|13:35,8:65
+figure|Ludwig Erhard||H|social-market-economy|5:70,6:60
+figure|Václav Klaus|Václav_Klaus|C|neoliberalism|13:80,14:35
+figure|Pierre Trudeau||H|social-liberalism|0:15,10:10
+figure|Barack Obama||C|social-liberalism|12:50,15:50
+figure|Jacinda Ardern||C|social-democracy|
+party|Whigs (UK)|Whigs_(British_political_party)|H|whig-liberalism|
+party|Tories (UK)|Tories_(British_political_party)|H|burkean-conservatism|1:60,9:70
+party|Liberal Party (UK)|Liberal_Party_(UK)|H|new-liberalism|
+party|UK Independence Party|UK_Independence_Party|C|@pop|0:30,13:95|GB
+party|Reform UK|Reform_UK|C|@pop|4:80,5:80,13:85|GB
+party|Jacobin Club|Jacobin_Club|H|civic-republicanism|0:95,1:55,2:85
+party|Girondins|Girondins|H|classical-liberalism|0:30,12:75
+party|Action Française|Action_Française|H|integralism|1:80,10:85,13:90
+party|French Section of the Workers' International|French_Section_of_the_Workers'_International|H|social-democracy|0:70
+party|Rally of the French People|Rally_of_the_French_People|H|gaullism|
+party|Centre Party (Germany)|Centre_Party_(Germany)|H|christian-democracy|9:60
+party|Communist Party of Germany|Communist_Party_of_Germany|H|marxism-leninism|1:55,2:55
+party|German National People's Party|German_National_People's_Party|H|authoritarian-conservatism|1:75,13:90,14:80
+party|German Democratic Party|German_Democratic_Party|H|social-liberalism|
+party|German People's Party|German_People's_Party|H|classical-liberalism|13:70,12:65
+party|Socialist Unity Party of Germany|Socialist_Unity_Party_of_Germany|H|marxism-leninism|2:95,13:60
+party|Italian Communist Party|Italian_Communist_Party|H|eurocommunism|
+party|Christian Democracy (Italy)|Christian_Democracy_(Italy)|H|christian-democracy|
+party|Italian Socialist Party|Italian_Socialist_Party|H|social-democracy|
+party|CEDA|Spanish_Confederation_of_the_Autonomous_Right|H|authoritarian-conservatism|9:85
+party|POUM|Workers'_Party_of_Marxist_Unification|H|left-communism|0:40
+party|Iberian Anarchist Federation|Iberian_Anarchist_Federation|H|insurrectionary-anarchism|
+party|Socialist Revolutionary Party|Socialist_Revolutionary_Party|H|agrarian-socialism|
+party|Constitutional Democratic Party|Constitutional_Democratic_Party|H|classical-liberalism|
+party|Federalist Party|Federalist_Party|H|fiscal-conservatism|0:90,1:55,4:75
+party|Democratic-Republican Party|Democratic-Republican_Party|H|classical-liberalism|0:25
+party|Whig Party (US)|Whig_Party_(United_States)|H|fiscal-conservatism|0:70,5:55
+party|Progressive Party (US 1912)|Progressive_Party_(United_States,_1912)|H|american-progressivism|
+party|Socialist Party of America|Socialist_Party_of_America|H|democratic-socialism|
+party|Communist Party USA|Communist_Party_USA|H|marxism-leninism|1:45,2:55,12:40
+party|All-India Muslim League|All-India_Muslim_League|H|liberal-nationalism|9:70
+party|Ba'ath Party|Ba'ath_Party|H|ba-athism|
+party|Communist Party of Vietnam|Communist_Party_of_Vietnam|C|socialism-with-chinese-characteristics|13:80
+party|Imperial Rule Assistance Association|Imperial_Rule_Assistance_Association|H|ultranationalism|
+party|Khmer Rouge|Khmer_Rouge|H|maoism|1:99,2:99,3:99,7:90,10:90
+party|ZANU–PF|ZANU–PF|C|authoritarian-conservatism|0:80,1:85,13:85,14:70
+party|Sandinista National Liberation Front|Sandinista_National_Liberation_Front|C|marxism-leninism|1:55,3:65,13:80
+party|Awami League|Awami_League|C|@soc|0:70,9:40
+party|Pakistan Muslim League (N)|Pakistan_Muslim_League_(N)|C|@con|9:60|PK
+party|Yabloko|Yabloko|C|@lib|0:30|RU
+party|Communist Party of India (Marxist)|Communist_Party_of_India_(Marxist)|C|@com|1:30|IN
+body|Roman Senate|Roman_Senate|H|civic-republicanism|1:75,3:55,4:75,12:80
+body|Council of Ten|Council_of_Ten|H|civic-republicanism|1:85,2:85,3:85
+body|Politburo of the Soviet Union|Politburo_of_the_Central_Committee_of_the_Communist_Party_of_the_Soviet_Union|H|marxism-leninism|1:80,2:80,3:80
+body|Politburo Standing Committee of China|Politburo_Standing_Committee_of_the_Chinese_Communist_Party|C|socialism-with-chinese-characteristics|1:90
+body|European Union|European_Union|C|liberal-internationalism|0:30,12:40,13:10,14:15
+body|United Nations Security Council|United_Nations_Security_Council|C|liberal-internationalism|1:70,13:25,15:60
+body|Holy See|Holy_See|C|catholic-traditionalism|0:90,1:80,12:20,13:25
+body|Guardian Council of Iran|Guardian_Council|C|islamism|1:85,3:85
+body|Hanseatic League|Hanseatic_League|H|civic-republicanism|4:85,5:90,14:10
+body|NATO|NATO|C|liberal-internationalism|12:75,13:35,15:75
+body|Warsaw Pact|Warsaw_Pact|H|marxism-leninism|12:80,13:60
+body|Comintern|Communist_International|H|marxism-leninism|12:60,13:2
+house|House of Rurik|Rurik_dynasty|H|absolute-monarchism|9:85,10:55
+house|House of Osman|Osman_dynasty|H|absolute-monarchism|9:75,10:30,12:75
+house|House of Braganza|House_of_Braganza|H|absolute-monarchism|9:85
+house|Pahlavi Dynasty|Pahlavi_dynasty|H|authoritarian-conservatism|0:90,1:85,9:25,13:75
+house|House of Bonaparte|House_of_Bonaparte|H|technocracy|1:85,3:85,12:85
+house|House of Glücksburg|House_of_Glücksburg|C|monarchism|1:25,3:10
+house|House of Liechtenstein|House_of_Liechtenstein|C|monarchism|0:35,1:55,4:75

@@ -1,0 +1,114 @@
+[
+ {
+  "id": 0,
+  "name": "Structure",
+  "left": "Federalism",
+  "right": "Unitary Centralism",
+  "domain": "Governance"
+ },
+ {
+  "id": 1,
+  "name": "Legitimacy",
+  "left": "Democracy",
+  "right": "Autocracy/Elitism",
+  "domain": "Governance"
+ },
+ {
+  "id": 2,
+  "name": "Coercion",
+  "left": "Civil Liberty",
+  "right": "State Security",
+  "domain": "Governance"
+ },
+ {
+  "id": 3,
+  "name": "Rule of Law",
+  "left": "Constitutionalism",
+  "right": "Executive Discretion",
+  "domain": "Governance"
+ },
+ {
+  "id": 4,
+  "name": "Ownership",
+  "left": "Collective Ownership",
+  "right": "Private Property",
+  "domain": "Economy"
+ },
+ {
+  "id": 5,
+  "name": "Allocation",
+  "left": "Planned Economy",
+  "right": "Laissez-Faire",
+  "domain": "Economy"
+ },
+ {
+  "id": 6,
+  "name": "Distribution",
+  "left": "Egalitarian Redistribution",
+  "right": "Meritocratic Hierarchy",
+  "domain": "Economy"
+ },
+ {
+  "id": 7,
+  "name": "Production",
+  "left": "Productivism",
+  "right": "Degrowth/Stewardship",
+  "domain": "Economy"
+ },
+ {
+  "id": 8,
+  "name": "Tradition",
+  "left": "Progressivism",
+  "right": "Traditionalism",
+  "domain": "Culture"
+ },
+ {
+  "id": 9,
+  "name": "Secularism",
+  "left": "State Secularism",
+  "right": "Religious Governance",
+  "domain": "Culture"
+ },
+ {
+  "id": 10,
+  "name": "Identity",
+  "left": "Multicultural Pluralism",
+  "right": "Assimilationism",
+  "domain": "Culture"
+ },
+ {
+  "id": 11,
+  "name": "Technology",
+  "left": "Accelerationism",
+  "right": "Bioconservatism",
+  "domain": "Culture"
+ },
+ {
+  "id": 12,
+  "name": "Foreign Policy",
+  "left": "Pacifism",
+  "right": "Militarism",
+  "domain": "Geopolitics"
+ },
+ {
+  "id": 13,
+  "name": "World Order",
+  "left": "Cosmopolitan Globalism",
+  "right": "National Sovereignty",
+  "domain": "Geopolitics"
+ },
+ {
+  "id": 14,
+  "name": "Trade",
+  "left": "Free Trade",
+  "right": "Protectionism",
+  "domain": "Geopolitics"
+ },
+ {
+  "id": 15,
+  "name": "Intervention",
+  "left": "Non-Interventionism",
+  "right": "Interventionism",
+  "domain": "Geopolitics"
+ }
+]

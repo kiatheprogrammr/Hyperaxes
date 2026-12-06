@@ -1,0 +1,17 @@
+party|European People's Party (EPP)|European_People's_Party|C|@chr|0:25,12:55,13:35|EU
+party|Party of European Socialists (PES / S&D)|Party_of_European_Socialists|C|@soc|0:30,13:25,14:35|EU
+party|Renew Europe|Renew_Europe|C|@lib|0:30,13:25,14:25,12:50|EU
+party|ALDE Party|Alliance_of_Liberals_and_Democrats_for_Europe_Party|C|@lib|0:30,13:20,14:25|EU
+party|European Democratic Party (EDP)|European_Democratic_Party|C|@cen|0:30,13:30|EU
+party|European Green Party (EGP)|European_Green_Party|C|@grn|0:25,13:20,14:40|EU
+party|European Free Alliance (EFA)|European_Free_Alliance|C|@grn|0:8,13:45,14:40|EU
+party|Party of the European Left (PEL)|Party_of_the_European_Left|C|@lft|13:35,14:50|EU
+party|The Left in the European Parliament (GUE/NGL)|The_Left_in_the_European_Parliament_–_GUE/NGL|C|@lft|0:40,13:50,14:55|EU
+party|European Conservatives and Reformists (ECR)|European_Conservatives_and_Reformists|C|@nat|0:10,13:72,14:55|EU
+party|Patriots for Europe (PfE)|Patriots_for_Europe|C|@pop|0:15,10:85,12:70,13:85,14:70|EU
+party|Europe of Sovereign Nations (ESN)|Europe_of_Sovereign_Nations|C|@pop|0:15,1:50,2:70,3:60,8:85,10:92,12:75,13:92,14:80|EU
+party|European Christian Political Movement (ECPM)|European_Christian_Political_Movement|C|christian-right|0:25,13:50|EU
+party|Volt Europa|Volt_Europa|C|@lib|0:35,11:20,12:35,13:5,14:20|EU
+party|Identity and Democracy (ID)|Identity_and_Democracy|H|@pop|13:85,10:85,14:70|EU
+party|Europe of Nations and Freedom (ENF)|Europe_of_Nations_and_Freedom|H|@pop|0:15,10:92,13:88|EU
+party|Europe of Freedom and Direct Democracy (EFDD)|Europe_of_Freedom_and_Direct_Democracy|H|@mag|10:70,13:85,14:60|EU
