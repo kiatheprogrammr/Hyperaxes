@@ -7,8 +7,11 @@ import {Radar,Legend} from './Radar';
 import {Delta,Blurb} from './Bars';
 import {alignedSecrets,Secret} from './secret';
 import {renderCard,downloadCard,copyCard} from './exportCard';
+import {AxisPanel,Distinct,CompassPanel,Convictions,MatchPanel,Reading,WorldMap} from './Insights';
 type R<T>={it:T;s:number};
 const KINDS=['figure','nation','party','house','body'];
+const PARTY_TABS:[string,(e:Ent)=>boolean][]=[['Active',e=>e.era==='Contemporary'],['Historical',e=>e.era==='Historical']];
+const BODY_TABS:[string,(e:Ent)=>boolean][]=[['Houses',e=>e.type==='house'],['Bodies',e=>e.type==='body']];
 export function Results({scores,shared}:{scores:number[];shared?:boolean}){
   const r=useMemo(()=>rank(scores,IDE) as R<Ide>[],[scores]);
   const er=useMemo(()=>rank(scores,ENT) as R<Ent>[],[scores]);
@@ -32,6 +35,11 @@ export function Results({scores,shared}:{scores:number[];shared?:boolean}){
       {sec.map(s=><div key={s.id}><h3 className="gt"><button className="link" onClick={()=>setSel(s)}>{s.name}</button> <span className="mono">{similarity(scores,s).toFixed(1)}%</span></h3><Blurb summary={s.summary} tenets={s.keyTenets}/></div>)}
       <button className="btn" onClick={async()=>{const s=sec.find(x=>!('type' in x))??sec[0];await downloadCard(await mk(s.name,'ThirdPosition',similarity(scores,s)),'secret')}}>Download secret dossier</button></div>}
     <Blurb summary={top.it.summary} tenets={top.it.keyTenets}/>
+    <AxisPanel scores={scores}/><Distinct scores={scores}/><CompassPanel scores={scores} group={g.label}/><Convictions scores={scores}/>
+    <MatchPanel title="Figures closest to you" scores={scores} items={er.filter(x=>x.it.type==='figure')}/>
+    <MatchPanel title="Parties closest to you" scores={scores} items={er.filter(x=>x.it.type==='party')} tabs={PARTY_TABS}/>
+    <MatchPanel title="Houses and bodies" scores={scores} items={er.filter(x=>x.it.type==='house'||x.it.type==='body')} tabs={BODY_TABS}/>
+    <WorldMap er={er}/><Reading er={er}/>
     <h3>Closest to you</h3>
     <div className="pick">{KINDS.map(k=>{const m=er.find(x=>x.it.type===k);return m&&<button key={k} className={'tile2'+(t.id===m.it.id?' on':'')} onClick={()=>setSel(m.it)}><span className="k">{TYPE_LABEL[k]}</span><Media e={m.it} size={64}/><b>{m.it.name}</b><span className="mono">{m.s.toFixed(0)}%</span></button>})}</div>
     <div className="two">
@@ -52,10 +60,12 @@ export function Results({scores,shared}:{scores:number[];shared?:boolean}){
         <Delta a={scores} b={t.vector} color={tc}/>
       </div>
     </div>
-    <h3>Dossier card</h3>
-    <p className="chips"><button className="btn" onClick={async()=>{await downloadCard(await card(),groupOf(top.it).toLowerCase());flash('Downloaded')}}>Download PNG</button>
+    <h3 className="noprint">Dossier card</h3>
+    <p className="chips noprint"><button className="btn" onClick={async()=>{await downloadCard(await card(),groupOf(top.it).toLowerCase());flash('Downloaded')}}>Download PNG</button>
       <button className="btn" onClick={async()=>{try{await copyCard(await card());flash('Image copied')}catch{flash('Clipboard blocked: use Download')}}}>Copy image</button>
       <button className="btn" onClick={()=>{navigator.clipboard?.writeText(url);flash('Link copied')}}>Copy share link</button>
+      <button className="btn" onClick={async()=>{try{if(navigator.share)await navigator.share({title:'My HyperAxes profile',url});else{await navigator.clipboard.writeText(url);flash('Link copied')}}catch{}}}>Share</button>
+      <button className="btn" onClick={()=>window.print()}>Save as PDF</button>
       <button className="btn" onClick={async()=>{if(prev){setPrev('');return}try{setPrev((await card()).toDataURL('image/png'))}catch{flash('Preview failed')}}}>{prev?'Hide preview':'Preview'}</button><span className="mono">{msg}</span></p>
     {prev&&<img className="cardimg" src={prev} alt="Dossier card preview"/>}
   </section>;

@@ -24,14 +24,14 @@ function App(){
   const user=userScores();let view;
   if(h.startsWith('#r=')){let s:number[]|null=null;try{s=decode(h.slice(3));if(s.length!==16||s.some(x=>!(x>=0&&x<=100)))s=null}catch{}
     view=s?<Results scores={s} shared/>:<p>This share link could not be read. <a href="#/test">Take the test</a>.</p>}
-  else if(route==='test')view=<Test mode={mode} setMode={setMode}/>;
+  else if(route==='test')view=<Test mode={mode} setMode={setMode} review={arg==='review'}/>;
   else if(route==='results')view=user?<Results scores={user}/>:<p>No answers yet. <a href="#/test">Start the test</a> to see your results.</p>;
   else if(route==='map')view=<Map2D user={user}/>;
   else if(route==='cube')view=<Cube3D user={user}/>;
   else if(route==='compare')view=<Compare user={user} arg={arg}/>;
   else if(route==='browse')view=<Browse key={arg} tab={arg.split('/')[0]} user={user} pick={arg.split('/')[1]}/>;
   else view=<Landing start={m=>{setMode(m);location.hash='#/test'}}/>;
-  return <div className={open?'nav-open':''}><header className="top"><a href="#/" className="word"><i className="logo">HA</i>HyperAxes</a>
+  return <div className={open?'nav-open':''}><header className="top noprint"><a href="#/" className="word"><i className="logo">HA</i>HyperAxes</a>
     <nav id="nav">{NAV.map(([k,l])=><a key={k} href={k} aria-current={route===k.slice(2)?'page':undefined}>{l}</a>)}</nav>
     <button className="chip icon menu" aria-label="Menu" aria-expanded={open} aria-controls="nav" onClick={()=>setOpen(!open)}>{open?'✕':'☰'}</button></header>
     <main className="wrap">{view}</main></div>;

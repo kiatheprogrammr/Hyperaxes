@@ -1,4 +1,6 @@
-import {IDE,ENT} from './data';
+import {IDE,ENT,AXES} from './data';
+import {rank} from './engine';
+import {userScores,saveAns} from './store';
 import {answered} from './store';
 const count=(t:string)=>ENT.filter(e=>e.type===t).length;
 const CARDS:[string,string,string,string][]=[
@@ -9,9 +11,17 @@ const CARDS:[string,string,string,string][]=[
   ['#/browse','Encyclopedia','Search ideologies, figures, nations, parties and the EU groups.','05'],
   ['#/results','Your results','Closest ideologies, antipode, matches and a shareable dossier card.','06']];
 const AX:[string,string,number][]=[['Allocation','Market',72],['Coercion','Libertarian',31],['Tradition','Progressive',24]];
+const STEPS:[string,string,string][]=[['01','Answer','Rate short statements from strongly disagree to strongly agree. Skip any you would rather not judge.'],['02','Place yourself','Each answer nudges one of sixteen axes. Your position updates live in the preview drawer.'],['03','Read the profile','See your nearest ideologies, figures, parties and nations, and what makes your mix unusual.']];
+const DOMC:Record<string,string>={Governance:'#6aa8ff',Economy:'#f2c14e',Culture:'#ef7787',Geopolitics:'#5fd0b8'};
+function Saved(){
+  const u=userScores();if(!u)return null;const top=rank(u,IDE)[0];
+  return <section className="saved"><div><span className="mono eyebrow">Saved in this browser</span><b>Your last result was {top.it.name} · {top.s.toFixed(0)}%</b></div>
+    <p className="chips"><a className="btn solid" href="#/results">View results</a><button className="btn line" onClick={()=>{saveAns({});location.hash='#/test';location.reload()}}>Retake the test</button></p></section>;
+}
 export function Landing({start}:{start:(m:'short'|'long')=>void}){
   const a=answered();
   return <div>
+    <Saved/>
     <section className="hero-grid">
       <div>
         <p className="eyebrow"><span className="edot"/>A 16-axis political atlas</p>
@@ -34,6 +44,9 @@ export function Landing({start}:{start:(m:'short'|'long')=>void}){
       <h2 className="sec">A better way to read your politics.</h2>
       <div className="discover">{CARDS.map(([h,t,d,n])=><a key={h} href={h} className="dcard"><span className="idx">{n}</span><b>{t}</b><span>{d}</span></a>)}</div>
     </section>
+    <section><p className="eyebrow">How it works</p><div className="discover">{STEPS.map(([n,h,d])=><div key={n} className="dcard"><span className="idx">{n}</span><b>{h}</b><span>{d}</span></div>)}</div></section>
+    <section><p className="eyebrow">The sixteen axes</p><h2 className="sec">Four domains, sixteen questions about power.</h2>
+      <div className="axmeans">{AXES.map(a=><div key={a.id} className="dcard" style={{borderTop:`3px solid ${DOMC[a.domain]}`}}><span className="idx">{a.domain}</span><b>{a.name}</b><span>{a.left} ↔ {a.right}</span></div>)}</div></section>
     <p className="hint foot">Vectors for ideologies and entities are editorial estimates, not measurements.</p>
   </div>;
 }
