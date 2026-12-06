@@ -1,0 +1,21 @@
+name: media
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20, cache: npm}
+      - run: npm ci
+      - run: npm run media
+        env:
+          MEDIA_CONTACT: https://github.com/${{ github.repository }}
+      - run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add public
+          git diff --cached --quiet || git commit -m "Add media"
+          git push
