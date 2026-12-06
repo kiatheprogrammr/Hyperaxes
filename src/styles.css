@@ -84,3 +84,7 @@ input[type=range]{padding:0;vertical-align:middle;margin-left:6px;accent-color:v
 .axmeans{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
 @media(max-width:760px){.axgrid,.two2,.compass,.rank{grid-template-columns:1fr}.ctrl .btn{margin-left:0}}
 @media print{.noprint,.top{display:none!important}:root,body{--bg-color:#fff;--card-bg:#fff;--surface-2:#f1f1ec;--text-primary:#111;--text-dim:#555;--brand:#1c6b4a;--hair:#bbb;--border-color:#ccc;--card-border:#ccc;--shadow:none;background:#fff;color:#111}.card,.result{break-inside:avoid;box-shadow:none}.worldmap{background:#fff}.wrap{padding:0}}
+
+.why{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}.why ul{margin:6px 0 0;padding-left:18px;color:var(--text-dim)}.why li{margin:3px 0}.why b{color:var(--text-primary);font-weight:600}
+@media(max-width:760px){.why{grid-template-columns:1fr}}
+.card:focus-within,.chip:focus-visible,.btn:focus-visible,.ans:focus-visible,.row:focus-visible,.term:focus-visible{outline:2px solid var(--accent);outline-offset:2px}

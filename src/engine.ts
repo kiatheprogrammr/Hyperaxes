@@ -12,10 +12,19 @@ export function confidence(qs:Q[], ans:Record<string,number>, axes=16){
   for(const q of qs){t[q.axis]+=q.w; if(ans[q.id]!==undefined)a[q.axis]+=q.w;}
   return a.map((x,i)=>t[i]?x/t[i]:0);
 }
-export function similarity(u:number[], it:Item){
-  let s=0,w=0; for(let i=0;i<u.length;i++){const wi=it.weights?.[i]??1; s+=wi*(u[i]-it.vector[i])**2; w+=wi;}
-  return Math.max(0,100-Math.sqrt(s/w)); // 100 minus RMS distance in axis points
+/** 100 minus the weighted RMS gap in axis points. Axes the user left unanswered (conf 0) and non-finite values are ignored. */
+export function similarity(u:number[], it:Item, conf?:number[]){
+  let s=0,w=0;
+  for(let i=0;i<u.length;i++){
+    const a=u[i],b=it.vector[i],wi=(it.weights?.[i]??1)*(conf?conf[i]:1);
+    if(!(wi>0)||!Number.isFinite(a)||!Number.isFinite(b))continue;
+    s+=wi*(a-b)**2;w+=wi;
+  }
+  return w?Math.max(0,100-Math.sqrt(s/w)):0;
 }
-export const rank=(u:number[], items:Item[])=>items.map(it=>({it,s:similarity(u,it)})).sort((a,b)=>b.s-a.s);
+/** Typical per-axis gap in points that a compatibility percentage stands for. */
+export const gap=(s:number)=>Math.round(100-s);
+export const band=(s:number)=>s>=92?'Very close':s>=86?'Close':s>=80?'Partial':'Loose';
+export const rank=(u:number[], items:Item[], conf?:number[])=>items.map(it=>({it,s:similarity(u,it,conf)})).sort((a,b)=>b.s-a.s);
 export const encode=(v:number[])=>btoa(String.fromCharCode(...v.map(x=>Math.round(x*2.55)))).replace(/=+$/,'');
 export const decode=(s:string)=>[...atob(s)].map(c=>Math.round(c.charCodeAt(0)/2.55));

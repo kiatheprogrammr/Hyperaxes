@@ -42,11 +42,13 @@ const I=JSON.parse(fs.readFileSync('data/ideologies.json','utf8'));
 const ids=new Set(I.map(x=>x.id)),names=new Set(I.map(x=>norm(x.name)));
 const clamp=v=>Math.max(0,Math.min(100,Math.round(v)));
 const rm=(a,b)=>Math.sqrt(a.reduce((t,x,i)=>t+(x-b[i])**2,0)/16);
+// Regrouping only relabels. Where the old group's baseline carried traits unrelated to the ideology, inherited (non-overridden) axes move to the new group's baseline; reviewed case by case.
+const REBASE=new Set(['Distributism']);
 let grp=null,added=0,skipped=[],regrouped=[];
 for(const raw of fs.readFileSync('scripts/data/ideologies_added.txt','utf8').split('\n')){
   const l=raw.trim(); if(!l)continue; if(l[0]==='#'){grp=l.slice(1);if(!G[grp])throw Error('group '+grp);continue}
   const id=slug(l);
-  if(ids.has(id)||names.has(norm(l))){const ex=I.find(x=>x.id===id||norm(x.name)===norm(l));if(ex&&ex.group!==grp){regrouped.push(`${ex.name}: ${ex.group} -> ${grp}`);ex.group=grp}skipped.push(l);continue}
+  if(ids.has(id)||names.has(norm(l))){const ex=I.find(x=>x.id===id||norm(x.name)===norm(l));if(ex&&ex.group!==grp){regrouped.push(`${ex.name}: ${ex.group} -> ${grp}`);if(REBASE.has(ex.name))ex.vector=ex.vector.map((x,k)=>x===G[ex.group][k]?G[grp][k]:x);ex.group=grp}skipped.push(l);continue}
   let v=[...G[grp]],pull=0;
   for(const[re,m]of R)if(re.test(l))for(const[k,x]of Object.entries(m)){if(k==='__pull'){pull=x;continue}
     v[+k]=Array.isArray(x)?v[+k]+x[0]:x}

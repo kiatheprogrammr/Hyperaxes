@@ -40,7 +40,7 @@ export function Test({mode,setMode,review}:{mode:Mode;setMode:(m:Mode)=>void;rev
         <button className="chip" aria-pressed={adv} onClick={()=>{setAdv(!adv);setFlag('hv',!adv)}}>Advance on answer</button>
         <button className="chip" onClick={()=>nav(1)}>Skip</button><button className="btn solid" onClick={()=>nav(1)} disabled={cur===undefined}>Next →</button></div>
       <p className="mono hint">← → navigate · 1–5 answer · swipe on touch</p></div>
-    :<><p><button className="chip" onClick={()=>nav(-1)}>← Review last answer</button></p><Results scores={sc}/></>}
+    :<><p><button className="chip" onClick={()=>nav(-1)}>← Review last answer</button></p><Results scores={sc} conf={cf}/></>}
     <details className="drawer"><summary className="mono">Live axis preview · confidence {(cf.reduce((a,b)=>a+b,0)/16*100).toFixed(0)}%</summary><Spectrum v={sc} conf={cf}/></details>
   </div>;
 }

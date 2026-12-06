@@ -9,7 +9,7 @@
   "media": "node scripts/fetch_media.mjs",
   "dev": "vite",
   "build": "tsc --noEmit && vite build",
-  "test": "node scripts/test_engine.mjs && node scripts/test_entities.mjs && node scripts/test_results.mjs && node scripts/test_media_mock.mjs"
+  "test": "node scripts/test_engine.mjs && node scripts/test_entities.mjs && node scripts/test_results.mjs && node scripts/test_media_mock.mjs && node --experimental-strip-types --no-warnings scripts/test_audit.mjs"
  },
  "dependencies": {
   "@fontsource/ibm-plex-mono": "^5.3.1",

@@ -2,7 +2,8 @@ import {useMemo,useState} from 'react';
 import {AXES,Ent,Any} from './data';
 import {Media} from './Media';
 import {BOOKS,bookLink} from './books';
-import {pole,strength,median,spread,compass,closestBy,convictions,nationsWithIso} from './profile';
+import {pole,strength,median,spread,compass,closestBy,convictions,nationsWithIso,explain} from './profile';
+import {Item,band,gap} from './engine';
 import paths from './worldPaths.json';
 import regions from './worldRegions.json';
 type R<T>={it:T;s:number};
@@ -10,12 +11,20 @@ const DOM:Record<string,string>={Governance:'#6aa8ff',Economy:'#f2c14e',Culture:
 const dc=(k:number)=>DOM[AXES[k].domain];
 const Ring=({v,size=64}:{v:number;size?:number})=><span className="ring" style={{width:size,height:size,background:`conic-gradient(var(--brand) ${v*3.6}deg,var(--surface-2) 0)`}}><b>{v.toFixed(0)}%</b></span>;
 
+/** Plain-language reasons for a match: where you agree on a real stance, and where you differ most. */
+export function Why({scores,it,conf}:{scores:number[];it:Item;conf?:number[]}){
+  const w=useMemo(()=>explain(scores,it,conf),[scores,it,conf]);
+  if(!w.agree.length&&!w.differ.length)return null;
+  return <div className="why"><div><span className="mono eyebrow">Why it fits</span>{w.agree.length?<ul>{w.agree.map(x=><li key={x.axis}><b>{x.axis}</b>: you both lean {x.you}</li>)}</ul>:<p className="hint">No strong shared stance; the match comes from many small overlaps.</p>}</div>
+    <div><span className="mono eyebrow">Where you differ</span>{w.differ.length?<ul>{w.differ.map(x=><li key={x.axis}><b>{x.axis}</b>: you {x.you}, it {x.them} ({x.gap} pts)</li>)}</ul>:<p className="hint">No axis differs by 20 points or more.</p>}</div></div>;
+}
+
 /** All sixteen axes: fill runs from the centre to your position, the active pole is lit. */
 export function AxisPanel({scores}:{scores:number[]}){
   return <section className="card"><div className="between"><h3>Your sixteen axes</h3><a className="link" href="#/test/review">Edit answers</a></div>
     <div className="axgrid">{AXES.map((a,k)=>{const p=pole(scores,k),v=scores[k],lo=Math.min(50,v),w=Math.abs(v-50);
       return <div key={a.id} className="axrow"><div className="between"><b>{a.name}</b><span className="mono" style={{color:p.side?dc(k):'var(--text-dim)'}}>{p.side?`${strength(p.dev)} · ${p.label}`:'Balanced'}</span></div>
-        <div className="axbar"><i className="mid"/><i className="fill" style={{left:`${lo}%`,width:`${w}%`,background:dc(k)}}/><i className="pin" style={{left:`${v}%`,borderColor:dc(k)}}/></div>
+        <div className="axbar" role="img" aria-label={`${a.name}: ${p.side?`${p.pct}% ${p.label}`:'balanced'}`}><i className="mid"/><i className="fill" style={{left:`${lo}%`,width:`${w}%`,background:dc(k)}}/><i className="pin" style={{left:`${v}%`,borderColor:dc(k)}}/></div>
         <div className="between poles"><span className={p.side<0?'on':''}>{a.left}</span><span className={p.side>0?'on':''}>{a.right}</span></div></div>})}</div></section>;
 }
 
@@ -51,6 +60,7 @@ export function Convictions({scores}:{scores:number[]}){
     <span className="mono eyebrow">{c.axis}</span><b>{c.stance}</b><span className="hint">{c.level}</span></div>)}</div></section>;
 }
 
+const ties=(l:R<Ent>[],s:number)=>{const n=l.filter(x=>x.s>=s-.05).length-1;return n>0?` · tied with ${n} other${n>1?'s':''} that share the same estimated profile, so their order is not meaningful`:''};
 const sub=(e:Ent)=>{const x=e as Ent&{inParliament?:boolean};return[e.type==='party'||e.type==='nation'?e.cc||(e as Ent&{iso?:string}).iso:'',e.era,x.inParliament?'in parliament':''].filter(Boolean).join(' · ')};
 /** Best match, best match per dimension, and the furthest three, with optional tabs to filter the list. */
 export function MatchPanel({title,scores,items,tabs}:{title:string;scores:number[];items:R<Ent>[];tabs?:[string,(e:Ent)=>boolean][]}){
@@ -61,6 +71,7 @@ export function MatchPanel({title,scores,items,tabs}:{title:string;scores:number
     {tabs&&<p className="chips">{tabs.map(([l],i)=><button key={l} className="chip" aria-pressed={i===t} onClick={()=>setT(i)}>{l}</button>)}</p>}
     {!c?<p className="hint">Nothing in this group yet.</p>:<>
       <div className="top1"><Media e={c.best.it as Any} size={72}/><div><b>{c.best.it.name}</b><p className="hint">{sub(c.best.it)}</p></div><Ring v={c.best.s}/></div>
+      <p className="hint">{band(c.best.s)} · typical gap {gap(c.best.s)} points per axis{ties(list,c.best.s)}</p><Why scores={scores} it={c.best.it}/>
       <p className="mono eyebrow">Also close, by dimension</p>
       <div className="by3">{c.by.map(x=><div key={x.dim} className="by"><Media e={x.it as Any} size={36}/><span className="mono">{x.dim}</span><b>{x.it.name}</b><span className="mono">{x.s.toFixed(0)}%</span></div>)}</div>
       <p className="mono eyebrow">Furthest from you</p><p className="chips">{c.far.map(x=><span key={x.it.id} className="chip">{x.it.name}</span>)}</p></>}</section>;

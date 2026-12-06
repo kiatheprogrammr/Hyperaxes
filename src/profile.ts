@@ -1,6 +1,16 @@
 import {AXES,IDE,Any,Ent} from './data';
 import {GROUPS} from './groups';
 import {Item} from './engine';
+export type Why={axis:string;you:string;them:string;gap:number};
+/** Axes where you and an item agree on a real stance, and the axes where you differ most. */
+export function explain(u:number[],it:Item,conf?:number[]){
+  const rows=AXES.map((a,k)=>({k,a,d:u[k]-it.vector[k],ok:!conf||conf[k]>0})).filter(r=>r.ok&&Number.isFinite(r.d));
+  const lab=(k:number,x:number)=>Math.abs(x-50)<=NEAR?'Balanced':x<50?AXES[k].left:AXES[k].right;
+  const mk=(r:typeof rows[number]):Why=>({axis:r.a.name,you:lab(r.k,u[r.k]),them:lab(r.k,it.vector[r.k]),gap:Math.round(Math.abs(r.d))});
+  const agree=rows.filter(r=>Math.abs(u[r.k]-50)>20&&Math.abs(r.d)<=12&&(u[r.k]-50)*(it.vector[r.k]-50)>0).sort((x,y)=>Math.abs(u[y.k]-50)-Math.abs(u[x.k]-50)).slice(0,3).map(mk);
+  const differ=[...rows].sort((x,y)=>Math.abs(y.d)-Math.abs(x.d)).filter(r=>Math.abs(r.d)>=20).slice(0,3).map(mk);
+  return{agree,differ};
+}
 const NEAR=8;
 export type Pole={k:number;side:-1|0|1;label:string;pct:number;dev:number};
 /** Where you stand on one axis: pole label, how far toward it (50..100) and distance from centre. */

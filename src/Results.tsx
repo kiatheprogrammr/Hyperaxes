@@ -5,6 +5,8 @@ import {Any,Ent,Ide,IDE,ENT,colorOf,groupOf,TYPE_LABEL} from './data';
 import {Media} from './Media';
 import {Radar,Legend} from './Radar';
 import {Delta,Blurb} from './Bars';
+import {Why} from './Insights';
+import {band,gap} from './engine';
 import {alignedSecrets,Secret} from './secret';
 import {renderCard,downloadCard,copyCard} from './exportCard';
 import {AxisPanel,Distinct,CompassPanel,Convictions,MatchPanel,Reading,WorldMap} from './Insights';
@@ -12,9 +14,9 @@ type R<T>={it:T;s:number};
 const KINDS=['figure','nation','party','house','body'];
 const PARTY_TABS:[string,(e:Ent)=>boolean][]=[['Active',e=>e.era==='Contemporary'],['Historical',e=>e.era==='Historical']];
 const BODY_TABS:[string,(e:Ent)=>boolean][]=[['Houses',e=>e.type==='house'],['Bodies',e=>e.type==='body']];
-export function Results({scores,shared}:{scores:number[];shared?:boolean}){
-  const r=useMemo(()=>rank(scores,IDE) as R<Ide>[],[scores]);
-  const er=useMemo(()=>rank(scores,ENT) as R<Ent>[],[scores]);
+export function Results({scores,shared,conf}:{scores:number[];shared?:boolean;conf?:number[]}){
+  const r=useMemo(()=>rank(scores,IDE,conf) as R<Ide>[],[scores,conf]);
+  const er=useMemo(()=>rank(scores,ENT,conf) as R<Ent>[],[scores,conf]);
   const[sel,setSel]=useState<Any|null>(null);const[era,setEra]=useState('All');const[more,setMore]=useState(false);const[msg,setMsg]=useState('');
   const bestFig=er.find(x=>x.it.type==='figure')?.s??0;
   const sec=useMemo(()=>alignedSecrets(scores,r[0].s,bestFig,!shared),[scores,shared]);// eslint-disable-line react-hooks/exhaustive-deps
@@ -34,6 +36,8 @@ export function Results({scores,shared}:{scores:number[];shared?:boolean}){
     {sec.length>0&&<div className="secret g" style={{['--g' as string]:GROUPS.ThirdPosition.c}}><p className="mono eyebrow">SECRET UNLOCKED</p>
       {sec.map(s=><div key={s.id}><h3 className="gt"><button className="link" onClick={()=>setSel(s)}>{s.name}</button> <span className="mono">{similarity(scores,s).toFixed(1)}%</span></h3><Blurb summary={s.summary} tenets={s.keyTenets}/></div>)}
       <button className="btn" onClick={async()=>{const s=sec.find(x=>!('type' in x))??sec[0];await downloadCard(await mk(s.name,'ThirdPosition',similarity(scores,s)),'secret')}}>Download secret dossier</button></div>}
+    <p className="hint" title="Compatibility is 100 minus the typical per-axis gap, in points. It is a distance measure, not a probability.">{band(top.s)} match · typical gap {gap(top.s)} points per axis</p>
+    <Why scores={scores} it={top.it} conf={conf}/>
     <Blurb summary={top.it.summary} tenets={top.it.keyTenets}/>
     <AxisPanel scores={scores}/><Distinct scores={scores}/><CompassPanel scores={scores} group={g.label}/><Convictions scores={scores}/>
     <MatchPanel title="Figures closest to you" scores={scores} items={er.filter(x=>x.it.type==='figure')}/>
